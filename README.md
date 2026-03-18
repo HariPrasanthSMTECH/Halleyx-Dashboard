@@ -1,7 +1,8 @@
 Create a modern, production-ready web application called "HALLEYX-DASHBOARD".
 
-The application should allow users to build personalized dashboards using drag-and-drop widgets, real-time data visualization, and interactive analytics.
----
+video link : https://drive.google.com/drive/folders/1Xbj6HTWsfYf_vOkQ2xMG1kF54vVGQnFv?usp=sharing
+hosting link : https://halleyxdashboard.netlify.app/
+
 
 ### 🎯 Core Requirements
 
