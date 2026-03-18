@@ -1,0 +1,35 @@
+import { Order, WidgetConfig } from '@/types';
+import { v4 as uuid } from 'uuid';
+
+function daysAgo(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString();
+}
+
+export const SEED_ORDERS: Order[] = [
+  { id: uuid(), firstName: 'Alice', lastName: 'Johnson', email: 'alice@example.com', phone: '555-0101', streetAddress: '123 Oak St', city: 'New York', state: 'NY', postalCode: '10001', country: 'United States', product: 'Fiber Internet 300 Mbps', quantity: 1, unitPrice: 3499, totalAmount: 3499, status: 'Completed', createdBy: 'Mr. Michael Harris', createdAt: daysAgo(2) },
+  { id: uuid(), firstName: 'Bob', lastName: 'Smith', email: 'bob@example.com', phone: '555-0102', streetAddress: '456 Pine Ave', city: 'Toronto', state: 'ON', postalCode: 'M5V 2T6', country: 'Canada', product: '5G Unlimited Mobile Plan', quantity: 3, unitPrice: 5999, totalAmount: 17997, status: 'In Progress', createdBy: 'Mr. Ryan Cooper', createdAt: daysAgo(5) },
+  { id: uuid(), firstName: 'Carol', lastName: 'Williams', email: 'carol@example.com', phone: '555-0103', streetAddress: '789 Elm Rd', city: 'Sydney', state: 'NSW', postalCode: '2000', country: 'Australia', product: 'Fiber Internet 1 Gbps', quantity: 1, unitPrice: 7499, totalAmount: 7499, status: 'Completed', createdBy: 'Ms. Olivia Carter', createdAt: daysAgo(10) },
+  { id: uuid(), firstName: 'David', lastName: 'Brown', email: 'david@example.com', phone: '555-0104', streetAddress: '321 Maple Dr', city: 'Singapore', state: 'SG', postalCode: '048583', country: 'Singapore', product: 'Business Internet 500 Mbps', quantity: 2, unitPrice: 9999, totalAmount: 19998, status: 'Pending', createdBy: 'Mr. Lucas Martin', createdAt: daysAgo(15) },
+  { id: uuid(), firstName: 'Emma', lastName: 'Davis', email: 'emma@example.com', phone: '555-0105', streetAddress: '654 Cedar Ln', city: 'Hong Kong', state: 'HK', postalCode: '999077', country: 'Hong Kong', product: 'VoIP Corporate Package', quantity: 1, unitPrice: 14999, totalAmount: 14999, status: 'Completed', createdBy: 'Mr. Michael Harris', createdAt: daysAgo(20) },
+  { id: uuid(), firstName: 'Frank', lastName: 'Miller', email: 'frank@example.com', phone: '555-0106', streetAddress: '987 Birch Ct', city: 'Vancouver', state: 'BC', postalCode: 'V6B 1A1', country: 'Canada', product: 'Fiber Internet 300 Mbps', quantity: 2, unitPrice: 3499, totalAmount: 6998, status: 'In Progress', createdBy: 'Mr. Ryan Cooper', createdAt: daysAgo(3) },
+  { id: uuid(), firstName: 'Grace', lastName: 'Wilson', email: 'grace@example.com', phone: '555-0107', streetAddress: '147 Walnut St', city: 'Melbourne', state: 'VIC', postalCode: '3000', country: 'Australia', product: '5G Unlimited Mobile Plan', quantity: 5, unitPrice: 5999, totalAmount: 29995, status: 'Completed', createdBy: 'Ms. Olivia Carter', createdAt: daysAgo(8) },
+  { id: uuid(), firstName: 'Henry', lastName: 'Taylor', email: 'henry@example.com', phone: '555-0108', streetAddress: '258 Spruce Blvd', city: 'Chicago', state: 'IL', postalCode: '60601', country: 'United States', product: 'Fiber Internet 1 Gbps', quantity: 1, unitPrice: 7499, totalAmount: 7499, status: 'Pending', createdBy: 'Mr. Lucas Martin', createdAt: daysAgo(1) },
+  { id: uuid(), firstName: 'Ivy', lastName: 'Anderson', email: 'ivy@example.com', phone: '555-0109', streetAddress: '369 Ash Way', city: 'Singapore', state: 'SG', postalCode: '049315', country: 'Singapore', product: 'Business Internet 500 Mbps', quantity: 1, unitPrice: 9999, totalAmount: 9999, status: 'Completed', createdBy: 'Mr. Michael Harris', createdAt: daysAgo(25) },
+  { id: uuid(), firstName: 'Jack', lastName: 'Thomas', email: 'jack@example.com', phone: '555-0110', streetAddress: '741 Poplar Rd', city: 'Los Angeles', state: 'CA', postalCode: '90001', country: 'United States', product: 'VoIP Corporate Package', quantity: 3, unitPrice: 14999, totalAmount: 44997, status: 'In Progress', createdBy: 'Ms. Olivia Carter', createdAt: daysAgo(12) },
+  { id: uuid(), firstName: 'Karen', lastName: 'Jackson', email: 'karen@example.com', phone: '555-0111', streetAddress: '852 Willow Ave', city: 'Hong Kong', state: 'HK', postalCode: '999077', country: 'Hong Kong', product: 'Fiber Internet 300 Mbps', quantity: 4, unitPrice: 3499, totalAmount: 13996, status: 'Completed', createdBy: 'Mr. Ryan Cooper', createdAt: daysAgo(30) },
+  { id: uuid(), firstName: 'Leo', lastName: 'White', email: 'leo@example.com', phone: '555-0112', streetAddress: '963 Cherry St', city: 'San Francisco', state: 'CA', postalCode: '94102', country: 'United States', product: '5G Unlimited Mobile Plan', quantity: 2, unitPrice: 5999, totalAmount: 11998, status: 'Pending', createdBy: 'Mr. Lucas Martin', createdAt: daysAgo(6) },
+  { id: uuid(), firstName: 'Mia', lastName: 'Chen', email: 'mia@example.com', phone: '555-0113', streetAddress: '456 Oak Lane', city: 'Shanghai', state: 'SH', postalCode: '200000', country: 'China', product: 'Premium Cloud Storage 1TB', quantity: 3, unitPrice: 1999, totalAmount: 5997, status: 'Completed', createdBy: 'Ms. Olivia Carter', createdAt: daysAgo(4) },
+  { id: uuid(), firstName: 'Noah', lastName: 'Kumar', email: 'noah@example.com', phone: '555-0114', streetAddress: '789 Maple Road', city: 'Delhi', state: 'DL', postalCode: '110001', country: 'India', product: 'Enterprise Email Suite', quantity: 1, unitPrice: 4999, totalAmount: 4999, status: 'Completed', createdBy: 'Mr. Ryan Cooper', createdAt: daysAgo(7) },
+  { id: uuid(), firstName: 'Olivia', lastName: 'Singh', email: 'olivia@example.com', phone: '555-0115', streetAddress: '321 Cedar Street', city: 'Mumbai', state: 'MH', postalCode: '400001', country: 'India', product: 'Advanced Security Package', quantity: 2, unitPrice: 8999, totalAmount: 17998, status: 'In Progress', createdBy: 'Mr. Lucas Martin', createdAt: daysAgo(9) },
+];
+
+export const SEED_WIDGETS: WidgetConfig[] = [
+  { id: uuid(), type: 'kpi', title: 'Total Revenue', description: 'Sum of all orders', x: 0, y: 0, w: 3, h: 2, metric: 'totalAmount', aggregation: 'sum', dataFormat: 'currency', decimalPrecision: 2 },
+  { id: uuid(), type: 'kpi', title: 'Total Orders', description: 'Number of orders', x: 3, y: 0, w: 3, h: 2, metric: 'totalAmount', aggregation: 'count', dataFormat: 'number', decimalPrecision: 0 },
+  { id: uuid(), type: 'kpi', title: 'Avg Order Value', description: 'Average order amount', x: 6, y: 0, w: 3, h: 2, metric: 'totalAmount', aggregation: 'average', dataFormat: 'currency', decimalPrecision: 2 },
+  { id: uuid(), type: 'bar', title: 'Revenue by Product', x: 0, y: 2, w: 6, h: 3, xAxis: 'product', yAxis: 'totalAmount', chartColor: '#6366F1', showDataLabels: false },
+  { id: uuid(), type: 'pie', title: 'Orders by Status', x: 6, y: 2, w: 6, h: 3, chartData: 'status', showLegend: true },
+  { id: uuid(), type: 'table', title: 'Recent Orders', x: 0, y: 5, w: 12, h: 4, columns: ['firstName', 'lastName', 'product', 'totalAmount', 'status', 'createdBy'], sorting: true, pagination: true, filters: false, fontSize: 14, headerBgColor: '#6366F1' },
+];

@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'gridstack/dist/gridstack.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 17%;
+
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 25% 17%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 215 25% 17%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 239 84% 67%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 16% 47%;
+    --sidebar-primary: 239 84% 67%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 215 25% 17%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 239 84% 67%;
+
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .widget-card {
+    @apply bg-card rounded-lg border border-border p-4;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 150ms ease, transform 150ms ease;
+  }
+  .widget-card:hover {
+    box-shadow: var(--shadow-elevated);
+  }
+  .kpi-card {
+    @apply widget-card flex flex-col justify-between;
+  }
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-150;
+  }
+  .sidebar-nav-item:hover {
+    @apply bg-accent text-accent-foreground;
+  }
+  .sidebar-nav-item.active {
+    @apply bg-primary/10 text-primary;
+  }
+  .drag-handle {
+    @apply cursor-grab active:cursor-grabbing select-none;
+    touch-action: none;
+  }
+  .drag-handle:active {
+    @apply cursor-grabbing;
+  }
+  .skeleton-pulse {
+    @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 640px) {
+    .widget-card {
+      @apply p-3;
+      touch-action: manipulation;
+    }
+  }
+}
+
+/* GridStack overrides */
+.grid-stack {
+  min-height: 400px;
+}
+.grid-stack-item-content {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.grid-stack-placeholder > .placeholder-content {
+  border: 2px dashed hsl(239 84% 67% / 0.4) !important;
+  border-radius: 0.5rem !important;
+  background: hsl(239 84% 67% / 0.05) !important;
+}
