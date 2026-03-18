@@ -1,7 +1,9 @@
 Create a modern, production-ready web application called "HALLEYX-DASHBOARD".
-
+---
 video link : https://drive.google.com/drive/folders/1Xbj6HTWsfYf_vOkQ2xMG1kF54vVGQnFv?usp=sharing
+---
 hosting link : https://halleyxdashboard.netlify.app/
+---
 
 
 ### 🎯 Core Requirements
